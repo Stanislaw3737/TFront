@@ -137,4 +137,4 @@ make run        # build and run tfront itself
 
 ## License
 
-MIT License (same as FOSSIL).
+All rights Reserved
