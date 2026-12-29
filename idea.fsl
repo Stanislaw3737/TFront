@@ -1,0 +1,19 @@
+// A way to use the header files and functions in TFront
+
+// Let's say I wish to use the strcmp function from string.h
+
+@[header: "string.h", fn: "strcmp"]
+FN myStringComparator(x: ptr[char], y: ptr[char]): i32 ENDFN
+
+@[header: "stdio.h", fn: "printf", varargs]
+FN myprint(fmt: cstring): i32 ENDFN
+
+// Now myStringComparator and myprint would be binded to strcmp and printf functions respectively when translating
+
+// The elements of the annotation:
+// header - tells the transpiler which header to include in the generated C (doesn't if already included)
+// fn - tells the transpiler what to boil this function down to
+
+// The idea - the transpiler doesn't check the function or annotation validity, that is gcc's responsibility
+// the transpiler includes the header from the annotation, and translates the function to the one mentioned in the annotation
+// and translate them accordingly

@@ -1,0 +1,26 @@
+MACHINE
+
+STRUCT Point
+    x: i32
+    y: i32
+ENDSTRUCT
+
+FN scale(p: ptr[Point], f: i32): void
+    p.x = p.x * f
+    p.y = p.y * f
+ENDFN
+
+FN main(): i32
+    VAR pt: Point
+    VAR pp: ptr[Point] = &pt
+    pp.x = 10
+    pp.y = 20
+    scale(pp, 3)
+    IF pt.x != 30
+        RETURN 1
+    ENDIF
+    IF pt.y != 60
+        RETURN 2
+    ENDIF
+    RETURN 0
+ENDFN

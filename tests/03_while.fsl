@@ -1,0 +1,14 @@
+MACHINE
+
+FN main(): i32
+    VAR i: i32 = 0
+    VAR s: i32 = 0
+    WHILE i < 5
+        s = s + i
+        i = i + 1
+    ENDWHILE
+    IF s != 10
+        RETURN 1
+    ENDIF
+    RETURN 0
+ENDFN

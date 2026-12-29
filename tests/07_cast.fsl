@@ -1,0 +1,16 @@
+MACHINE
+
+FN main(): i32
+    VAR a: i32 = 10
+    VAR b: i64 = 0
+    VAR c: i32 = 0
+    b = a as i64
+    c = b as i32
+    IF b != 10
+        RETURN 1
+    ENDIF
+    IF c != 10
+        RETURN 2
+    ENDIF
+    RETURN 0
+ENDFN

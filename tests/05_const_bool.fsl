@@ -1,0 +1,14 @@
+MACHINE
+
+FN main(): i32
+    CONST LIMIT: i32 = 100
+    VAR x: i32 = 0
+    VAR b: bool = TRUE
+    IF b
+        x = LIMIT
+    ENDIF
+    IF x != 100
+        RETURN 1
+    ENDIF
+    RETURN 0
+ENDFN

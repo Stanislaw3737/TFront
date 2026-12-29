@@ -1,0 +1,9 @@
+MACHINE
+
+@[header: "stdio.h", fn: "printf", varargs]
+FN myprint(fmt: cstring): i32 ENDFN
+
+FN main(): i32
+    myprint("hello from printf\n")
+    RETURN 0
+ENDFN

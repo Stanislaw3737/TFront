@@ -1,0 +1,9 @@
+MACHINE
+
+EXTERN FN puts(s: ptr[i8]): i32 ENDFN
+
+FN main(): i32
+    VAR msg: ptr[i8] = "hello"
+    puts(msg)
+    RETURN 0
+ENDFN

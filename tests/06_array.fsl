@@ -1,0 +1,20 @@
+MACHINE
+
+FN main(): i32
+    VAR arr: [i32; 5]
+    VAR i: i32 = 0
+    VAR sum: i32 = 0
+    arr[0] = 10
+    arr[1] = 20
+    arr[2] = 30
+    arr[3] = 40
+    arr[4] = 50
+    WHILE i < 5
+        sum = arr[i] + sum
+        i = i + 1
+    ENDWHILE
+    IF sum != 150
+        RETURN 1
+    ENDIF
+    RETURN 0
+ENDFN

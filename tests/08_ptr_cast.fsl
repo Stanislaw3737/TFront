@@ -1,0 +1,13 @@
+MACHINE
+
+FN main(): i32
+    VAR x: i32 = 42
+    VAR p: ptr[i32]
+    VAR v: i32 = 0
+    p = &x
+    v = *p
+    IF v != 42
+        RETURN 1
+    ENDIF
+    RETURN 0
+ENDFN

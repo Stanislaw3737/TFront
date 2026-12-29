@@ -1,0 +1,19 @@
+MACHINE
+
+@[header: "string.h", fn: "strcmp"]
+FN myStringComparator(x: cstring, y: cstring): i32 ENDFN
+
+FN main(): i32
+    VAR a: cstring = "hello"
+    VAR b: cstring = "hello"
+    VAR c: cstring = "world"
+    VAR r: i32 = myStringComparator(a, b)
+    VAR r2: i32 = myStringComparator(a, c)
+    IF r != 0
+        RETURN 1
+    ENDIF
+    IF r2 == 0
+        RETURN 2
+    ENDIF
+    RETURN 0
+ENDFN

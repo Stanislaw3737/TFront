@@ -1,0 +1,16 @@
+MACHINE
+
+FN add(a: i32, b: i32): i32
+    RETURN a + b
+ENDFN
+
+FN main(): i32
+    VAR x: i32 = 42
+    VAR y: i32 = 7
+    VAR r: i32 = add(x, y)
+    IF r == 49
+        RETURN 0
+    ELSE
+        RETURN 1
+    ENDIF
+ENDFN

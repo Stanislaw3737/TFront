@@ -1,0 +1,17 @@
+MACHINE
+
+FN main(): i32
+    VAR arr: [i64; 4]
+    VAR i: i32 = 0
+    VAR v: i64 = 0
+    arr[0] = 100
+    arr[1] = 200
+    arr[2] = 300
+    arr[3] = 400
+    i = 3
+    v = arr[i]
+    IF v != 400
+        RETURN 1
+    ENDIF
+    RETURN 0
+ENDFN
