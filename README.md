@@ -52,6 +52,7 @@ TFront implements the **C-flavoured subset** of FOSSIL — constructs that map d
 | `bool` | `int` (0/1) |
 | `void` | `void` |
 | `ptr[T]` | `T*` |
+| `own[T]` | `T*` with `free(var)` at scope exit |
 | `char` | `char` |
 | `cstring` | `const char*` |
 | `[T; N]` | `T[N]` |
@@ -67,7 +68,7 @@ TFront implements the **C-flavoured subset** of FOSSIL — constructs that map d
 | `e as T` | `(T)e` |
 | `EXTERN FN f(p): R ENDFN` | `extern R f(p);` |
 
-**Not supported** (documented in `PENDING_FEATURES.md`): `own[T]`, generics, `TRAIT`/`IMPL`, tagged unions, `MATCH`, `FOR … TO`, `MODULE`/`USE`, `VOLATILE`, `ASM`.
+**Not supported** (documented in `PENDING_FEATURES.md`): generics, `TRAIT`/`IMPL`, tagged unions, `MATCH`, `FOR … TO`, `MODULE`/`USE`, `VOLATILE`, `ASM`.
 
 ## C Function Binding (`@[…]`)
 

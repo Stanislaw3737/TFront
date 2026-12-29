@@ -10,7 +10,6 @@ unless a clean C mapping is designed later.
 
 | FOSSIL feature | Reason dropped |
 |---|---|
-| `own[T]` (ownership / move semantics) | Compile-time ownership tracking; C has no borrow checker. Mapped to plain `T*` or dropped. |
 | Generics `[T]` / monomorphization | Not a C feature. |
 | `TRAIT` / `IMPL` / vtable dynamic dispatch | Not a C feature. |
 | Tagged unions `[T1, T2, …]` as monadic returns | No direct C equivalent; dropped. |
@@ -20,6 +19,13 @@ unless a clean C mapping is designed later.
 | `MODULE … ENDMODULE` / `USE …` | Dropped for MVP. |
 | `VOLATILE` loads/stores | Dropped for MVP. |
 | `ASM … ENDASM` inline assembly | Welcomed but not MVP (see below). |
+
+## Implemented — outside original MVP
+
+| FOSSIL feature | C mapping |
+|---|---|
+| `own[T]` | `T*` with `free(var)` inserted at scope exit |
+
 
 ## Inline assembly
 

@@ -1,0 +1,8 @@
+MACHINE
+
+FN main(): i32
+    VAR x: i32 = 0
+    VAR p: ptr[i32]
+    *p = 42
+    RETURN 0
+ENDFN

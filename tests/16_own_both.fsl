@@ -1,0 +1,11 @@
+MACHINE
+
+@[header: "stdlib.h", fn: "malloc"]
+FN malloc(size: i64): ptr[void] ENDFN
+
+FN main(): i32
+    VAR x: own[i32]
+    x = malloc(4)
+    *x = 42
+    RETURN 0
+ENDFN

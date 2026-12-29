@@ -72,7 +72,7 @@ TFront reuses the **same FOSSIL language definition** (syntax, types, control fl
 | `bool` | `int` (0/1) | `<stdbool.h>` optional; plain `int` keeps it simple |
 | `void` | `void` | |
 | `ptr[T]` | `T*` | |
-| `own[T]` | `T*` | ownership is compile-time only |
+| `own[T]` | `T*` with `free(var)` at scope exit | |
 | `[T; N]` | `T[N]` | C array |
 | `(T1, T2, …)` | anonymous `struct { T1 f0; T2 f1; … };` | tuples / multi-return |
 | `[T1, T2, …]` tagged union | `struct { int32_t tag; union { T1 v0; T2 v1; … }; };` | matches `runtime.c` layout |
@@ -206,9 +206,9 @@ The transpiler is a single executable `tfront` with subcommands. The driver orch
 
 - Scaffold repo: `Makefile`, C project layout, `PLAN.md`, `PENDING_FEATURES.md`
 - Lexer: full FOSSIL token set including `@`, `char`, `cstring`, `as`, hex/float literals, string escapes (`\n`, `\t`, `\\`, `\"`, `\0`, `\r`)
-- Parser: `FN`, `VAR`, `CONST`, `RETURN`, `IF/ELSE/ENDIF`, `WHILE/ENDWHILE`, integer/binary expressions, arrays `[T; N]`, casts `as`, `ptr[T]`, `char`, `cstring`
+- Parser: `FN`, `VAR`, `CONST`, `RETURN`, `IF/ELSE/ENDIF`, `WHILE/ENDWHILE`, integer/binary expressions, arrays `[T; N]`, casts `as`, `ptr[T]`, `own[T]`, `char`, `cstring`
 - C binding annotations `@[header: "...", fn: "...", varargs]` per `idea.fsl`
-- C codegen: functions, locals, assignments (`=`), structs, `->` for pointer members, `printf`-based I/O, `main()`
+- C codegen: functions, locals, assignments (`=`), structs, `->` for pointer members, `own[T]` auto-free at scope exit, `printf`-based I/O, `main()`
 - Runtime: `fossil_puts`, `fossil_putchar`, `fossil_getchar`, `fossil_malloc`, `fossil_free`
 - **Exit criteria:** A "hello world"-style FOSSIL program transpiles to C, compiles with `gcc`, and runs with the expected exit code. ✅
 
@@ -267,8 +267,7 @@ Before implementation begins, the following should be confirmed:
 
 1. **Exact FOSSIL grammar reference.** Should TFront follow Carnax's `parser.rs`/`ast.rs` exactly, or simplify (e.g., drop macros, generics, trait default methods)?
 2. **Inline assembly.** Reject in MVP (`#error`) or lower `asm volatile("…")` per architecture (x86_64 only initially)?
-3. **`own[T]` runtime drop.** No auto-drop in MVP (matches Carnax). Should `own` be a distinct C type at all, or just `T*` with static tracking?
-4. **String literal storage.** Static `FossilStr` globals vs. heap-allocated on first use.
+3. **String literal storage.** Static `FossilStr` globals vs. heap-allocated on first use.
 5. **Target triple / calling convention.** Assume host C ABI; no cross-compilation in MVP.
 6. **Windows support.** Carnax targets Win32 via `runtime.c`; TFront on this Linux box targets POSIX/gcc first. Win32 can be a later runtime variant.
 
