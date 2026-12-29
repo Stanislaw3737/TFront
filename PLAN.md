@@ -181,9 +181,6 @@ The transpiler is a single executable `tfront` with subcommands. The driver orch
 │   ├── parser.h / parser.c
 │   ├── ast.h / ast.c
 │   ├── codegen_c.h / codegen_c.c   # AST → C emitter (includes C binding annotation handling)
-│   ├── runtime.h / runtime.c       # FOSSIL C runtime (strings, errors, alloc, io)
-├── include/
-│   └── tfront_runtime.h            # public runtime header installed alongside output
 ├── tests/
 │   ├── 01_basic.fsl
 │   ├── 02_struct_ptr.fsl

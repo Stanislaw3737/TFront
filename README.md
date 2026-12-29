@@ -113,10 +113,7 @@ TFront/
 │   ├── parser.[ch]      # recursive-descent parser
 │   ├── ast.[ch]         # AST
 │   ├── codegen_c.[ch]   # AST → C emitter
-│   ├── runtime.[ch]     # FOSSIL C runtime (linked into output)
 │   └── stdlib.fsl       # CFOSSIL standard library
-├── include/
-│   └── tfront_runtime.h # public runtime header
 └── tests/               # .fsl test programs (all passing)
 ```
 
@@ -137,4 +134,4 @@ make run        # build and run tfront itself
 
 ## License
 
-All rights Reserved
+MIT License (same as FOSSIL).
